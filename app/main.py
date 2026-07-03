@@ -159,6 +159,17 @@ app.add_middleware(
 )
 
 
+@app.get("/")
+def root() -> dict:
+    """根路径用于部署后快速确认 FastAPI 已经被 Vercel 正确加载。"""
+    return {
+        "ok": True,
+        "service": "backend-python",
+        "docs": "/docs",
+        "health": "/health",
+    }
+
+
 @app.get("/health")
 def health() -> dict:
     """健康检查接口，用来确认后端是否已经启动。"""

@@ -34,3 +34,15 @@ AGENT_DEFAULT_MODEL=qwen-plus
 - `POST /api/chat`
 - `POST /api/chat/stream`
 - `GET /api/chat/stream/resume`
+
+## Vercel Deploy
+
+Vercel 使用 `api/index.py` 作为 Python Serverless Function 入口，并通过 `vercel.json` 把所有路径转发到这个入口。
+
+部署时请确认：
+
+- Framework Preset: `Other`
+- Root Directory: 后端仓库根目录
+- Install Command: `pip install -r requirements.txt`
+- Build Command: 留空
+- Output Directory: 留空
